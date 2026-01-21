@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Üye - Kitaplar</title>
+  <link rel="stylesheet" href="/css/Uye.css">
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="top">
+      <div>
+        <h1>ÜYE SAYFASI</h1>
+        <div class="sub">Üye Paneli • Sadece kitapları görüntüleme</div>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost" id="btn-kitap-refresh">Yenile</button>
+        <button class="btn danger" id="btn-logout">Çıkış</button>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" data-tab="kitaplar">Kitaplar</button>
+      <button class="tab" data-tab="favoriler">Favoriler</button>
+    </div>
+
+    <!-- KITAPLAR SAYFASI -->
+    <section class="page" id="page-kitaplar" style="display:block;">
+      <div class="row">
+        <input id="kitapSearch" class="input"
+          placeholder="Kitaplarda ara (id, başlık, yıl, durum, konum, yayınevi)..." />
+      </div>
+
+      <div class="card">
+        <table class="table" id="kitapTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Başlık</th>
+              <th>Yayın Yılı</th>
+              <th>Durum</th>
+              <th>Konum</th>
+              <th>Yayınevi</th>
+              <th>Favoriler⭐</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAVORILER SAYFASI -->
+    <section class="page" id="page-favoriler" style="display:none;">
+      <div class="row">
+        <input id="favSearch" class="input" placeholder="Favorilerde ara..." />
+      </div>
+
+      <div class="card">
+        <table class="table" id="favTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Başlık</th>
+              <th>Yayın Yılı</th>
+              <th>Durum</th>
+              <th>Konum</th>
+              <th>Yayınevi</th>
+              <th>⭐</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="/js/Uye.js"></script>
+</body>
+</html>

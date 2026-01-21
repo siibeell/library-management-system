@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Görevli Paneli | Kütüphane Sistemi</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/gorevli.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Kütüphane Görevlisi</h1>
+        <div class="hint">Kitap • İşlem • Ceza • Log</div>
+      </div>
+      <div class="flex">
+        <span class="badge" id="status">Hazır</span>
+        <button class="ghost" onclick="location.href='/login.html'">Çıkış</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-page="kitaplar" onclick="showPage('kitaplar')">Kitaplar</button>
+      <button class="tab" data-page="konumlar" onclick="showPage('konumlar')">Konumlar</button>
+      <button class="tab" data-page="kitap-islem" onclick="showPage('kitap-islem')">Kitap İşlem</button>
+      <button class="tab" data-page="cezalar" onclick="showPage('cezalar')">Cezalar</button>
+      <button class="tab" data-page="loglar" onclick="showPage('loglar')">Log Kayıtları</button>
+    </div>
+
+    <!-- KITAPLAR -->
+    <div class="card page" id="page-kitaplar">
+      <div class="tools">
+        <button onclick="fetchKitaplar()">Yenile</button>
+      </div>
+      <div class="divider"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Başlık</th><th>Durum</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyKitap"></tbody>
+      </table>
+    </div>
+
+    <!-- KONUMLAR -->
+    <div class="card page" id="page-konumlar" style="display:none">
+      <div class="tools">
+        <button onclick="fetchKonumlar()">Yenile</button>
+      </div>
+      <div class="divider"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Raf</th><th>Kat</th><th>Sıra</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyKonum"></tbody>
+      </table>
+    </div>
+
+    <!-- KITAP ISLEM -->
+    <div class="card page" id="page-kitap-islem" style="display:none">
+      <div class="tools">
+        <button onclick="fetchKitapIslemler()">Yenile</button>
+      </div>
+      <div class="divider"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Kitap</th><th>İşlem</th><th>Tarih</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyKitapIslem"></tbody>
+      </table>
+    </div>
+
+    <!-- CEZA -->
+    <div class="card page" id="page-cezalar" style="display:none">
+      <div class="tools">
+        <button onclick="fetchCezalar()">Yenile</button>
+      </div>
+      <div class="divider"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Tür</th><th>Tutar</th><th>Üye</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyCeza"></tbody>
+      </table>
+    </div>
+
+    <!-- LOG -->
+    <div class="card page" id="page-loglar" style="display:none">
+      <div class="tools">
+        <button onclick="fetchLoglar()">Yenile</button>
+      </div>
+      <div class="divider"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>İşlem</th><th>Tarih</th><th>IP</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyLog"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/gorevli.js"></script>
+</body>
+</html>

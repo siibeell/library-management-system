@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Giriş Yap</title>
+  <link rel="stylesheet" href="/css/login.css">
+
+  <!-- 🔴 BU YOKTU, O YÜZDEN GÖZ KAYBOLDU -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+</head>
+
+<body>
+
+  <div class="login-wrap">
+    <div class="login-card">
+
+      <!-- SLIDER -->
+      <div class="slider">
+        <img id="sliderImg" src="/img/goruntu.jpg" alt="Kitap görseli">
+
+        <!-- Slider yazı overlay -->
+        <div class="slider-overlay">
+          <h3>Bilgiye Açılan Kapı</h3>
+          <p>Kütüphaneni dijitalden yönet</p>
+        </div>
+      </div>
+
+      <h2>Kütüphane Sistemi</h2>
+      <p class="sub">Rolünü seç, e-posta ve şifrenle giriş yap</p>
+
+      <!-- Rol -->
+      <select id="rol" class="field">
+        <option value="">Rol seç</option>
+        <option value="admin">Admin</option>
+        <option value="gorevli">Kütüphane Görevlisi</option>
+        <option value="uye">Üye</option>
+      </select>
+
+      <!-- Role açıklaması -->
+      <div id="roleInfo" class="role-info"></div>
+
+      <!-- Email (ikonlu) -->
+      <div class="input-wrap">
+        <span class="icon">📧</span>
+        <input id="email" class="field input-in" type="email" placeholder="E-posta">
+      </div>
+
+      <!-- Şifre (ikonlu) -->
+    <div class="input-wrap">
+  <span class="icon">🔒</span>
+  <input id="sifre" class="field input-in" type="password" placeholder="Şifre">
+  <span class="icon toggle-pass" id="togglePass">
+  <i class="fa-solid fa-eye-slash"></i>
+</span>
+
+</div>
+
+
+      <button class="btn" id="btnLogin" onclick="login()">
+  <span id="btnText">Giriş Yap</span>
+  <span id="btnSpin" class="spinner" style="display:none;"></span>
+</button>
+
+
+      <div id="loginMsg" class="msg"></div>
+
+      <!-- Footer -->
+      <div class="login-footer">© 2026 Kütüphane Sistemi • Güvenli Giriş</div>
+    </div>
+  </div>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>

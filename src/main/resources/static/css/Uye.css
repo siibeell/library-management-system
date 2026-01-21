@@ -1,0 +1,190 @@
+:root{
+  --bg:#0b1220;
+  --card:#121b2f;
+  --muted:#8fa3c8;
+  --text:#e9f0ff;
+  --line:#223055;
+  --accent:#4f8cff;
+  --danger:#ff4d4d;
+  --ok:#31d07f;
+}
+
+*{
+  box-sizing: border-box;
+}
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- GENEL ---------- */
+.wrap{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1,h2,h3{
+  margin: 0 0 10px 0;
+}
+
+.sub{
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- ÜST BAR ---------- */
+.top{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.top-actions{
+  display:flex;
+  gap:10px;
+}
+
+.btn{
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+}
+
+.btn.ghost{
+  background: transparent;
+  border:1px solid var(--line);
+  color: var(--text);
+}
+
+.btn.danger{
+  background: var(--danger);
+}
+
+/* ---------- TABS ---------- */
+.tabs{
+  display:flex;
+  gap:10px;
+  margin-bottom: 16px;
+}
+
+.tab{
+  padding:8px 14px;
+  background: transparent;
+  border:1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab.active{
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* ---------- CARD ---------- */
+.card{
+  background: var(--card);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+/* ---------- INPUT ---------- */
+.row{
+  display:flex;
+  gap:10px;
+  margin-bottom: 12px;
+}
+
+.input{
+  flex:1;
+  padding:10px 12px;
+  border-radius: 8px;
+  border:1px solid var(--line);
+  background:#0f1830;
+  color: var(--text);
+}
+
+.input::placeholder{
+  color: var(--muted);
+}
+
+/* ---------- TABLE ---------- */
+.table{
+  width:100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th{
+  text-align:left;
+  color: var(--muted);
+  padding:10px;
+  border-bottom:1px solid var(--line);
+}
+
+.table td{
+  padding:10px;
+  border-bottom:1px solid var(--line);
+}
+
+.table tr:hover{
+  background:#0f1830;
+}
+
+/* ---------- PROFIL ---------- */
+.kv{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px 20px;
+}
+
+.kv div{
+  font-size:14px;
+}
+
+/* ---------- TOAST ---------- */
+.toast{
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  display:none;
+  color:white;
+}
+
+.toast.ok{
+  background: var(--ok);
+}
+
+.toast.err{
+  background: var(--danger);
+}
+
+.star-btn{
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.star-btn.on{
+  color: #f5c542; /* sarı */
+}
+
+.star-btn:hover{
+  transform: scale(1.08);
+}

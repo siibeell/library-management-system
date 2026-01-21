@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Kütüphane Sistemi</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Kütüphane Sistemi</h1>
+        <div class="hint">Kitap / Konum / Yayınevi yönetimi (PostgreSQL + Spring Boot)</div>
+      </div>
+      <div class="flex">
+        <span class="badge" id="status">Hazır</span>
+        <button class="ghost" onclick="init()">Yeniden Yükle</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-page="kitaplar" onclick="showPage('kitaplar')">Kitaplar</button>
+      <button class="tab" data-page="konumlar" onclick="showPage('konumlar')">Konumlar</button>
+      <button class="tab" data-page="yayinevleri" onclick="showPage('yayinevleri')">Yayınevleri</button>
+      <button class="tab" data-page="uyeler" onclick="showPage('uyeler')">Üyeler</button>
+      <button class="tab" data-page="kategoriler" onclick="showPage('kategoriler')">Kategoriler</button>
+<button class="tab" data-page="yazarlar" onclick="showPage('yazarlar')">Yazarlar</button>
+<button class="tab" data-page="adminler" onclick="showPage('adminler')">Adminler</button>
+<button class="tab" data-page="duyurular" onclick="showPage('duyurular')">Duyurular</button>
+
+
+    </div>
+
+    <!-- KITAPLAR -->
+    <div class="card page" id="page-kitaplar">
+      <div class="tools">
+        <input class="search" id="qKitap" placeholder="Kitaplarda ara (id, başlık, yıl, durum)..." oninput="renderKitaplar()" />
+        <button onclick="fetchKitaplar()">Yenile</button>
+      </div> 
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <input id="kitapId" type="number" placeholder="Kitap ID (zorunlu)" />
+        <input id="baslik" placeholder="Başlık (zorunlu)" />
+        <input id="yayinYili" type="number" placeholder="Yayın Yılı" />
+        <select id="konumId"></select>
+        <select id="yayineviId"></select>
+        <button onclick="kitapEkle()">Ekle</button>
+      </div>
+      <div class="hint">Not: kitap_id otomatik değil. Bu yüzden ID’yi sen veriyorsun.</div>
+
+      <div class="divider"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:90px">ID</th>
+            <th>Başlık</th>
+            <th style="width:120px">Yayın Yılı</th>
+            <th style="width:120px">Durum</th>
+            <th style="width:220px">Konum</th>
+            <th style="width:220px">Yayınevi</th>
+            <th style="width:90px">Sil</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyKitap"></tbody>
+      </table>
+    </div>
+
+    <!-- KONUMLAR -->
+    <div class="card page" id="page-konumlar" style="display:none">
+      <div class="tools">
+        <input class="search" id="qKonum" placeholder="Konumlarda ara (id, raf, kat, sıra)..." oninput="renderKonumlar()" />
+        <button onclick="fetchKonumlar()">Yenile</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <input id="konumIdNew" type="number" placeholder="Konum ID" />
+        <input id="rafKoduNew" placeholder="Raf Kodu (A1)" />
+        <input id="katNoNew" placeholder="Kat No (1)" />
+        <input id="siraNew" placeholder="Sıra (5)" />
+        <button onclick="konumEkle()">Ekle</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:90px">ID</th>
+            <th>Raf</th>
+            <th>Kat</th>
+            <th>Sıra</th>
+            <th style="width:90px">Sil</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyKonum"></tbody>
+      </table>
+    </div>
+
+    <!-- YAYINEVLERI -->
+    <div class="card page" id="page-yayinevleri" style="display:none">
+      <div class="tools">
+        <input class="search" id="qYay" placeholder="Yayınevlerinde ara (id, ad, mail, tel)..." oninput="renderYayinevleri()" />
+        <button onclick="fetchYayinevleri()">Yenile</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <input id="yayIdNew" type="number" placeholder="Yayınevi ID" />
+        <input id="yayAdNew" placeholder="Ad (zorunlu)" />
+        <input id="yayEmailNew" placeholder="Email" />
+        <input id="yayTelNew" placeholder="Telefon" />
+        <input id="yayAdresNew" placeholder="Adres" style="min-width:260px" />
+        <button onclick="yayineviEkle()">Ekle</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:90px">ID</th>
+            <th>Ad</th>
+            <th>Email</th>
+            <th>Telefon</th>
+            <th>Adres</th>
+            <th style="width:90px">Sil</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyYay"></tbody>
+      </table>
+    </div>
+
+    <!-- UYELER -->
+    <div class="card page" id="page-uyeler" style="display:none">
+      <div class="tools">
+        <input class="search" id="qUye" placeholder="Üyelerde ara (id, isim, soyisim, email, tel, adres)..." oninput="renderUyeler()" />
+        <button onclick="fetchUyeler()">Yenile</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <input id="uyeId" type="number" placeholder="Kullanıcı ID (zorunlu)" />
+        <input id="uyeIsim" placeholder="İsim (zorunlu)" />
+        <input id="uyeSoyisim" placeholder="Soyisim (zorunlu)" />
+        <input id="uyeEmail" placeholder="Email (zorunlu)" />
+        <input id="uyeTelefon" placeholder="Telefon" />
+        <input id="uyeAdres" placeholder="Adres" style="min-width:260px" />
+        <input id="uyeSifre" placeholder="Şifre (zorunlu)" type="password" />
+        <button onclick="uyeEkle()">Ekle</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:90px">ID</th>
+            <th>İsim</th>
+            <th>Soyisim</th>
+            <th>Email</th>
+            <th>Telefon</th>
+            <th>Adres</th>
+            <th style="width:90px">Sil</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyUye"></tbody>
+      </table>
+    </div>
+    <!-- KATEGORILER -->
+<div class="card page" id="page-kategoriler" style="display:none">
+  <div class="tools">
+    <button onclick="fetchKategoriler()">Yenile</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="row">
+    <input id="katId" type="number" placeholder="Kategori ID" />
+    <input id="katAdi" placeholder="Kategori Adı" />
+    <button onclick="kategoriEkle()">Ekle</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:90px">ID</th>
+        <th>Ad</th>
+        <th style="width:90px">Sil</th>
+      </tr>
+    </thead>
+    <tbody id="katTbody"></tbody>
+  </table>
+</div>
+
+<!-- YAZARLAR -->
+<div class="card page" id="page-yazarlar" style="display:none">
+  <div class="tools">
+    <button onclick="fetchYazarlar()">Yenile</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="row">
+    <input id="yazId" type="number" placeholder="Yazar ID" />
+    <input id="yazAd" placeholder="Ad" />
+    <input id="yazSoyad" placeholder="Soyad" />
+    <input id="yazUlke" placeholder="Ülke (opsiyonel)" />
+    <button onclick="yazarEkle()">Ekle</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:90px">ID</th>
+        <th>Ad Soyad</th>
+        <th>Ülke</th>
+        <th style="width:90px">Sil</th>
+      </tr>
+    </thead>
+    <tbody id="yazTbody"></tbody>
+
+  </table>
+</div>
+  <!-- ADMINLER -->
+<div class="card page" id="page-adminler" style="display:none">
+  <div class="tools">
+    <input class="search" id="qAdmin" placeholder="Adminlerde ara (id, kullanıcı adı, isim, soyisim, email)..." oninput="renderAdminler()" />
+    <button onclick="fetchAdminler()">Yenile</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="row">
+    <input id="adminId" type="number" placeholder="Admin ID (zorunlu)" />
+    <input id="adminKullaniciAdi" placeholder="Kullanıcı Adı (zorunlu)" />
+    <input id="adminSifre" placeholder="Şifre (zorunlu)" type="password" />
+    <input id="adminIsim" placeholder="İsim" />
+    <input id="adminSoyisim" placeholder="Soyisim" />
+    <input id="adminEmail" placeholder="Email" />
+    <button onclick="adminEkle()">Ekle</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:90px">ID</th>
+        <th>Kullanıcı Adı</th>
+        <th>İsim</th>
+        <th>Soyisim</th>
+        <th>Email</th>
+        <th style="width:90px">Sil</th>
+      </tr>
+    </thead>
+    <tbody id="tbodyAdmin"></tbody>
+  </table>
+</div>
+  <!-- DUYURULAR -->
+<div class="card page" id="page-duyurular" style="display:none">
+  <div class="tools">
+    <input class="search" id="qDuyuru" placeholder="Duyurularda ara (id, başlık, içerik, tarih, admin)..." oninput="renderDuyurular()" />
+    <button onclick="fetchDuyurular()">Yenile</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="row">
+    <input id="duyuruId" type="number" placeholder="Duyuru ID (zorunlu)" />
+    <input id="duyuruBaslik" placeholder="Başlık (zorunlu)" />
+    <input id="duyuruIcerik" placeholder="İçerik (zorunlu)" style="min-width:260px" />
+    <select id="duyuruAdminId"></select>
+    <button onclick="duyuruEkle()">Ekle</button>
+  </div>
+
+  <div class="hint">Not: Duyuru eklemek için admin seçmelisin.</div>
+
+  <div class="divider"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:90px">ID</th>
+        <th>Başlık</th>
+        <th>İçerik</th>
+        <th style="width:140px">Tarih</th>
+        <th style="width:180px">Admin</th>
+        <th style="width:90px">Sil</th>
+      </tr>
+    </thead>
+    <tbody id="tbodyDuyuru"></tbody>
+  </table>
+</div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
